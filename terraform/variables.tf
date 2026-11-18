@@ -20,7 +20,7 @@ variable "asset_domain" {
 }
 
 variable "cert_validated" {
-  description = "Set true on the second apply, after the ACM validation CNAME is in Cloudflare. Creates CloudFront + bucket policy."
+  description = "Creates CloudFront + bucket policy. Was false for the first apply (before the ACM validation CNAME existed); now true. Only set false on a fresh account/bootstrap, never on the live stack (it would destroy CloudFront)."
   type        = bool
-  default     = false
+  default     = true
 }
